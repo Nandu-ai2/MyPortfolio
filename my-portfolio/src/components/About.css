@@ -1,0 +1,38 @@
+.about {
+  text-align: center;
+  padding: 60px 20px;
+  background: #f7f8fb;
+  border-top: 1px solid rgba(0,0,0,0.02);
+}
+
+.about h2, .about h3 {
+  color: #222;
+  font-weight: 700;
+}
+
+.about-text {
+  max-width: 760px;
+  margin: 0 auto 24px;
+  color: #444;
+  line-height: 1.7;
+}
+
+.skills-list {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+  list-style: none;
+  padding: 0;
+  margin-top: 16px;
+}
+
+.skills-list li {
+  background: #fff;
+  padding: 12px 18px;
+  border-radius: 10px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.05);
+  font-weight: 600;
+  cursor: default;
+  transition: all 0.3s ease;
+}

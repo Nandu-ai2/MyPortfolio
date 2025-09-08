@@ -1,0 +1,96 @@
+/* Services Section */
+.services {
+  padding: 5rem 2rem;
+  text-align: center;
+  background: #111;
+  color: #fff;
+  position: relative;
+  z-index: 1;
+}
+
+.services h2 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 3rem;
+  color: #00d8ff;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  position: relative;
+  display: inline-block;
+}
+
+/* Glow underline for heading */
+.services h2::after {
+  content: "";
+  display: block;
+  width: 60%;
+  height: 3px;
+  margin: 0.5rem auto 0;
+  background: #00d8ff;
+  box-shadow: 0 0 15px #00d8ff;
+  border-radius: 5px;
+}
+
+/* Grid Layout */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 2rem;
+  justify-content: center;
+  align-items: stretch;
+}
+
+/* Service Card */
+.service-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 2rem;
+  border-radius: 15px;
+  transition: all 0.4s ease;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+/* Card Hover Animation */
+.service-card:hover {
+  transform: translateY(-10px) scale(1.02);
+  border-color: #00d8ff;
+  box-shadow: 0 0 20px rgba(0, 216, 255, 0.5);
+}
+
+/* Heading inside cards */
+.service-card h3 {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+  color: #fff;
+  position: relative;
+}
+
+/* Card text */
+.service-card p {
+  font-size: 1rem;
+  color: #ccc;
+  line-height: 1.6;
+}
+
+/* Highlight text */
+.highlight {
+  color: #00d8ff;
+  font-weight: 600;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .services {
+    padding: 3rem 1rem;
+  }
+
+  .services h2 {
+    font-size: 2rem;
+  }
+
+  .service-card {
+    padding: 1.5rem;
+  }
+}
