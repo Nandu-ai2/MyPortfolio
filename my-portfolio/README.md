@@ -1,12 +1,11 @@
-# React + Vite
+# Manikanta Kesireddy • Intelligent Systems Studio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React and Vite. Use Node 22.12+ and run `npm ci` then `npm run dev`. Run `npm run build` and serve dist/ from the domain root. Update og:image in index.html if moving domains.
 
-Currently, two official plugins are available:
+Edit content.js for case studies and services, main.jsx for contact and profile information, and style.css for theme tokens. Flow.jsx handles the procedural graphic and its Canvas fallback. Surface.js renders the WebGL 2 mesh. The enquiry form builds a mailto draft and shows a copyable fallback. No server or secrets required.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Images 1–4 are local captures of the Nandu-ai2 repositories named in content.js. RetentionAI uses a simulated response, Auralis AI and BusPilot use built-in examples, and the banking dashboard uses the HTML template populated with synthetic values. These images do not establish backend availability or model performance.
 
-## Expanding the ESLint configuration
+## Motion controls
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Move the pointer across the opening section to steer the object. Press directly on the canvas for a travelling wave. Controls 01–03 morph the surface, and pause freezes the model. A reduced-motion preference disables automatic playback, cursor effects and scroll transitions. The geometry is generated locally in Flow.jsx. Motion.jsx manages the pointer and scroll indicator. Native scrolling and links work independently of the pointer.
