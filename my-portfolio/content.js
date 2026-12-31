@@ -1,6 +1,17 @@
 export const projects = [
   {
     title: "RetentionAI",
+    url: "https://customer-retention-ai-crx5.onrender.com/",
+    color: "#124e90",
+    access: "Sign in to ChurnGuard AI to use the dashboard.",
+    flow: [
+      ["Profile an account", "Enter tenure, charges and service choices."],
+      ["Estimate risk", "See the churn probability and risk category."],
+      [
+        "Inspect drivers",
+        "Compare which inputs raised or lowered the estimate.",
+      ],
+    ],
     category: "Predictive analytics",
     repo: "RetentionAI",
     stack: "Python · FastAPI · React · PostgreSQL · XGBoost · SHAP",
@@ -16,6 +27,20 @@ export const projects = [
   },
   {
     title: "Auralis AI",
+    url: "https://medical-ai-clinical-documentation-2.onrender.com/",
+    color: "#513799",
+    access: "Try Sample Encounters with fictional data.",
+    flow: [
+      ["Capture speech", "Use a sample conversation or audio recording."],
+      [
+        "Review the transcript",
+        "Check speaker labels and correct individual lines.",
+      ],
+      [
+        "Edit the note",
+        "Compare the SOAP draft with the source before export.",
+      ],
+    ],
     category: "Clinical documentation",
     repo: "Medical-ai-clinical-documentation",
     stack: "TypeScript · React · Express · FastAPI",
@@ -32,6 +57,14 @@ export const projects = [
   },
   {
     title: "BusPilot",
+    url: "https://buspilot.onrender.com/",
+    color: "#00634c",
+    access: "Sign in to the OpsPilot workspace to continue.",
+    flow: [
+      ["Import records", "Load customer and order data from CSV files."],
+      ["Plan a follow-up", "Find delayed orders and draft a response."],
+      ["Check approvals", "Review proposed actions and the activity log."],
+    ],
     category: "Workflow automation",
     repo: "BusPilot",
     stack: "React · TypeScript · CSV · Browser storage",
@@ -48,6 +81,14 @@ export const projects = [
   },
   {
     title: "Banking Management System",
+    url: "https://banking-management-system-django.onrender.com/",
+    color: "#823919",
+    access: "Administrator sign-in required.",
+    flow: [
+      ["Check activity", "Compare monthly transactions and account totals."],
+      ["Find a record", "Look up customers, accounts and loans."],
+      ["Prepare a report", "Filter the records and export the relevant data."],
+    ],
     category: "Business administration",
     repo: "Banking-Management-System-Django",
     stack: "Python · Django · Bootstrap · Chart.js",

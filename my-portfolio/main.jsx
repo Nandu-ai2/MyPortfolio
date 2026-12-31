@@ -153,46 +153,58 @@ function Hero() {
     </div>
   );
 }
-function Study({ index, close, origin }) {
+function ProjectLinks({ p }) {
+  return (
+    <div className="project-links">
+      <a
+        className="launch"
+        href={p.url}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Open {p.title} <Arrow angle={-45} />
+      </a>
+      <a
+        className="source"
+        href={github + "/" + p.repo}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={p.title + " GitHub source"}
+      >
+        GitHub source <Arrow angle={-45} />
+      </a>
+    </div>
+  );
+}
+function Stack({ p }) {
+  return (
+    <div className="stack">
+      {p.stack.split(" · ").map((t) => (
+        <span key={t}>{t}</span>
+      ))}
+    </div>
+  );
+}
+function Study({ index, close }) {
   const p = projects[index],
-    ref = useRef();
+    ref = useRef(),
+    [zoom, setZoom] = useState(false);
+  const image = import.meta.env.BASE_URL + (index + 1) + ".webp";
   useEffect(() => {
-    let d = ref.current;
+    const d = ref.current,
+      prev = document.activeElement;
     d.showModal();
-    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      const img = d.querySelector("img"),
-        dest = img.getBoundingClientRect();
-      const start = origin.current;
-      if (start && dest.width) {
-        img.animate(
-          [
-            {
-              transform:
-                "translate(" +
-                (start.left - dest.left) +
-                "px," +
-                (start.top - dest.top) +
-                "px) scale(" +
-                start.width / dest.width +
-                ")",
-              transformOrigin: "top left",
-              opacity: 0.4,
-            },
-            { transform: "none", transformOrigin: "top left", opacity: 1 },
-          ],
-          { duration: 680, easing: "cubic-bezier(.2,.82,.24,1)" },
-        );
-      }
-    }
     document.body.style.overflow = "hidden";
     return () => {
       d.close();
       document.body.style.overflow = "";
+      prev?.focus({ preventScroll: true });
     };
   }, []);
   return (
     <dialog
       ref={ref}
+      style={{ "--project": p.color }}
       aria-labelledby="study"
       onCancel={close}
       onClick={(e) => {
@@ -201,57 +213,65 @@ function Study({ index, close, origin }) {
     >
       <div className="study">
         <div className="tools mono">
-          Personal project / 0{index + 1}
+          <span>0{index + 1} / Case study</span>
           <button onClick={close}>Close ×</button>
         </div>
-        <h2 id="study">{p.title}</h2>
-        <p>{p.stack}</p>
-        <a
-          href={import.meta.env.BASE_URL + (index + 1) + ".webp"}
-          target="_blank"
-          rel="noreferrer"
+        <div className="case-header">
+          <div className="mono">{p.category}</div>
+          <h2 id="study">{p.title}</h2>
+          <p>{p.intro}</p>
+          <ProjectLinks p={p} />
+          <small>{p.access} Render may take a moment to start.</small>
+        </div>
+        <div className="zoom-tools">
+          <button onClick={() => setZoom(!zoom)} aria-pressed={zoom}>
+            {zoom ? "− Fit to screen" : "+ Zoom in"}
+          </button>
+          <a href={image} target="_blank" rel="noreferrer">
+            Full image ↗
+          </a>
+        </div>
+        <div
+          className={"capture" + (zoom ? " zoom" : "")}
+          tabIndex="0"
+          role="region"
+          aria-label="Project screenshot"
         >
           <img
-            src={import.meta.env.BASE_URL + (index + 1) + ".webp"}
+            src={image}
             width="1440"
             height="940"
-            alt={p.title + " interface with sample data"}
+            alt={p.title + " dashboard with sample data"}
           />
-          <small>Open full screenshot ↗</small>
-        </a>
+        </div>
+        <div className="workflow">
+          {p.flow.map(([label, detail], i) => (
+            <div key={label}>
+              <span className="mono">0{i + 1}</span>
+              <h3>{label}</h3>
+              <p>{detail}</p>
+            </div>
+          ))}
+        </div>
+        <Stack p={p} />
         {[
-          "The problem",
+          "The challenge",
           "What I built",
           "What the demo shows",
-          "Limitations",
+          "Scope & limitations",
         ].map((h, i) => (
-          <div key={h}>
+          <div className="case-line" key={h}>
             <h3>{h}</h3>
             <p>{[p.problem, p.build, p.result, p.limit][i]}</p>
           </div>
         ))}
-        <a
-          className="btn"
-          href={github + "/" + p.repo}
-          target="_blank"
-          rel="noreferrer"
-        >
-          View GitHub source <Arrow angle={-45} />
-        </a>
+        <ProjectLinks p={p} />
       </div>
     </dialog>
   );
 }
 function Work() {
   const [index, set] = useState(null);
-  const origin = useRef();
-  function open(i, e) {
-    origin.current = e.currentTarget
-      .closest("article")
-      .querySelector("img")
-      .getBoundingClientRect();
-    set(i);
-  }
   return (
     <section id="work" className="paper">
       <div className="wrap">
@@ -262,7 +282,7 @@ function Work() {
           <span className="mono">04 personal projects</span>
         </div>
         {projects.map((p, i) => (
-          <article key={p.title}>
+          <article key={p.repo} style={{ "--project": p.color }}>
             <div className="project-row">
               <div className="summary">
                 <div className="mono">
@@ -270,39 +290,41 @@ function Work() {
                 </div>
                 <h3>{p.title}</h3>
                 <p>{p.intro}</p>
-                <button className="link" onClick={(e) => open(i, e)}>
-                  View case study <Arrow angle={-45} />
+                <Stack p={p} />
+                <ProjectLinks p={p} />
+                <small>{p.access}</small>
+                <button className="link" onClick={() => set(i)}>
+                  View case study <Arrow />
                 </button>
               </div>
               <button
                 className="preview"
                 aria-label={"Explore " + p.title}
-                onClick={(e) => open(i, e)}
+                onClick={() => set(i)}
               >
                 <span className="window">
                   <span className="windowbar mono">
-                    <span aria-hidden="true">● ● ●</span> {p.title} / Demo
+                    <span aria-hidden="true">● ● ●</span>
+                    {p.title} / Preview
                   </span>
                   <img
                     loading="lazy"
                     width="1440"
                     height="940"
                     src={import.meta.env.BASE_URL + (i + 1) + ".webp"}
-                    alt={p.title + " dashboard with demo data"}
+                    alt={p.title + " dashboard with sample data"}
                   />
                 </span>
               </button>
             </div>
           </article>
         ))}
-        {index !== null && (
-          <Study origin={origin} index={index} close={() => set(null)} />
-        )}
+        {index !== null && <Study index={index} close={() => set(null)} />}
       </div>
     </section>
   );
 }
-function Services() {
+function Services({ choose }) {
   return (
     <section id="services" className="wrap split">
       <h2>
@@ -316,7 +338,7 @@ function Services() {
               {name}
             </summary>
             <p>{body}</p>
-            <a href="#contact" className="link">
+            <a href="#contact" onClick={() => choose(name)} className="link">
               Discuss your project <Arrow angle={-45} />
             </a>
           </details>
@@ -325,27 +347,75 @@ function Services() {
     </section>
   );
 }
-function Contact() {
-  const [draft, set] = useState("");
+function Copy({ value, label }) {
+  const [msg, setMsg] = useState("");
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(value);
+      setMsg("Copied");
+    } catch {
+      setMsg("Select and copy the text below.");
+    }
+  }
+  return (
+    <div>
+      <button className="copy-btn" type="button" onClick={copy}>
+        {label}
+      </button>
+      <span className="feedback" role="status">
+        {msg}
+      </span>
+      {msg.startsWith("Select") && (
+        <textarea
+          aria-label={label}
+          readOnly
+          value={value}
+          onFocus={(e) => e.target.select()}
+        />
+      )}
+    </div>
+  );
+}
+function Contact({ service, choose }) {
+  const [draft, set] = useState(null),
+    out = useRef();
   function submit(e) {
     e.preventDefault();
-    const data = new FormData(e.target);
+    const data = new FormData(e.currentTarget);
+    const subject = "Project enquiry — " + data.get("Project type");
     const body =
       "Hi Manikanta,\n\n" +
       data.get("Description").trim() +
       "\n\n" +
       ["Name", "Email", "Project type", "Budget"]
-        .map((k) => k + " — " + data.get(k).trim())
+        .map((k) => k + " — " + (data.get(k).trim() || "Flexible"))
         .join("\n");
-    set(body);
-    location.href =
-      "mailto:" +
-      email +
-      "?subject=" +
-      encodeURIComponent("Project enquiry — " + data.get("Project type")) +
-      "&body=" +
-      encodeURIComponent(body);
+    const params = new URLSearchParams({
+      view: "cm",
+      fs: "1",
+      to: email,
+      su: subject,
+      body,
+    });
+    set({
+      body,
+      subject,
+      gmail: "https://mail.google.com/mail/?" + params.toString(),
+      mailto:
+        "mailto:" +
+        email +
+        "?subject=" +
+        encodeURIComponent(subject) +
+        "&body=" +
+        encodeURIComponent(body),
+    });
   }
+  useEffect(() => {
+    if (draft) out.current.focus();
+  }, [draft]);
+  useEffect(() => {
+    set(null);
+  }, [service]);
   return (
     <section className="wrap split" id="contact">
       <div>
@@ -358,34 +428,47 @@ function Contact() {
           <br />
           <em>project.</em>
         </h2>
+        <p>
+          Tell me what you want to build and who will use it. You can also reach
+          me directly.
+        </p>
         <a className="link" href={"mailto:" + email}>
-          {email} <Arrow angle={-45} />
+          {email}
+          <Arrow angle={-45} />
         </a>
+        <Copy label="Copy email address" value={email} />
       </div>
-      <form onSubmit={submit} onChange={() => set("")}>
+      <form onSubmit={submit} onChange={() => set(null)}>
         <label>
-          Name
+          Your name
           <input
             required
             pattern=".*\S.*"
-            maxLength="70"
+            maxLength={70}
             name="Name"
             autoComplete="name"
+            placeholder="Full name"
           />
         </label>
         <label>
-          Email
+          Email address
           <input
             required
             type="email"
-            maxLength="120"
+            maxLength={120}
             name="Email"
             autoComplete="email"
+            placeholder="you@company.com"
           />
         </label>
         <label>
           Project type
-          <select required name="Project type" defaultValue="">
+          <select
+            required
+            name="Project type"
+            value={service}
+            onChange={(e) => choose(e.target.value)}
+          >
             <option value="" disabled>
               Select a service
             </option>
@@ -396,12 +479,11 @@ function Contact() {
           </select>
         </label>
         <label>
-          Budget
+          Budget (optional)
           <input
             name="Budget"
-            placeholder="Amount & currency, or flexible"
-            defaultValue="Flexible"
-            maxLength="60"
+            maxLength={60}
+            placeholder="Amount and currency or flexible"
           />
         </label>
         <label className="wide">
@@ -409,9 +491,9 @@ function Contact() {
           <textarea
             required
             name="Description"
-            rows="4"
-            maxLength="800"
-            placeholder="What takes too much time today?"
+            rows={5}
+            maxLength={800}
+            placeholder="What problem should the software solve?"
             onInput={(e) =>
               e.target.setCustomValidity(
                 e.target.value.trim() ? "" : "Please describe your project.",
@@ -421,27 +503,63 @@ function Contact() {
         </label>
         <div className="wide">
           <button className="btn">
-            Create email draft <Arrow angle={-45} />
+            Review enquiry <Arrow />
           </button>
-          <p>Review and send in your email app.</p>
-          {draft && (
-            <div role="status">
-              If your app didn’t open, copy the draft below and email {email}.
-              <textarea
-                readOnly
-                value={draft}
-                rows="6"
-                aria-label="Email draft"
-                onFocus={(e) => e.target.select()}
-              />
-            </div>
-          )}
+          <p>
+            Choose Gmail or your email app after reviewing. You’ll send the
+            message there.
+          </p>
         </div>
+        {draft && (
+          <div ref={out} tabIndex={-1} className="wide draft">
+            <h3>Review your message</h3>
+            <p>To {email}</p>
+            <strong>{draft.subject}</strong>
+            <textarea
+              aria-label="Message preview"
+              readOnly
+              rows={8}
+              value={draft.body}
+              onFocus={(e) => e.target.select()}
+            />
+            <div className="project-links">
+              <a
+                className="btn"
+                href={draft.gmail}
+                target="_blank"
+                rel="noreferrer"
+              >
+                Open Gmail <Arrow angle={-45} />
+              </a>
+              <a className="outline" href={draft.mailto}>
+                Open email app <Arrow angle={-45} />
+              </a>
+            </div>
+            <Copy key={draft.body} value={draft.body} label="Copy message" />
+            <p>
+              Nothing has been sent yet. Edit the fields above to change your
+              draft.
+            </p>
+          </div>
+        )}
       </form>
     </section>
   );
 }
 function App() {
+  useEffect(() => {
+    const id = location.hash.slice(1);
+    if (!id) return;
+    let active = true;
+    document.fonts.ready.then(() => {
+      if (active && location.hash === "#" + id)
+        document.getElementById(id)?.scrollIntoView({ behavior: "instant" });
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+  const [service, choose] = useState("");
   return (
     <div id="top">
       <a className="skip" href="#work">
@@ -452,7 +570,7 @@ function App() {
       <main>
         <Hero />
         <Work />
-        <Services />
+        <Services choose={choose} />
         <section id="process" className="paper">
           <div className="wrap">
             <h2>
@@ -498,7 +616,7 @@ function App() {
             </div>
           </div>
         </section>
-        <Contact />
+        <Contact service={service} choose={choose} />
       </main>
       <footer className="wrap meta mono">
         © 2026 Manikanta Kesireddy
