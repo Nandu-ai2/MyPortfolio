@@ -6,10 +6,11 @@ import "./style.css";
 import { Motion } from "./Motion";
 import Flow from "./Flow";
 import { projects, services, steps } from "./content";
+import { Experience, Portrait } from "./Experience";
 const github = "https://github.com/Nandu-ai2",
   linkedin = "https://www.linkedin.com/in/krss-manikanta-060853297/",
   email = "kesireddynandu09@gmail.com";
-const nav = ["Work", "Services", "Process", "About"];
+const nav = ["Work", "Experience", "Services", "Process", "About"];
 function Arrow({ angle = 0 }) {
   return (
     <svg
@@ -77,6 +78,7 @@ function Header() {
           {nav.map((n) => (
             <a
               key={n}
+              aria-current={active === n ? "location" : undefined}
               className={active === n ? "active" : ""}
               href={"#" + n.toLowerCase()}
             >
@@ -570,6 +572,7 @@ function App() {
       <main>
         <Hero />
         <Work />
+        <Experience />
         <Services choose={choose} />
         <section id="process" className="paper">
           <div className="wrap">
@@ -587,11 +590,12 @@ function App() {
             </ol>
           </div>
         </section>
-        <section id="about" className="wrap split">
-          <h2>
-            About me<em>.</em>
-          </h2>
-          <div>
+        <section id="about" className="wrap split about-with-portrait">
+          <div className="about-profile">
+            <h2>About me<em>.</em></h2>
+            <Portrait />
+          </div>
+          <div className="about-copy">
             <h3>
               I’m Manikanta Kesireddy, an independent developer based in
               Hyderabad, India.
@@ -619,7 +623,7 @@ function App() {
         <Contact service={service} choose={choose} />
       </main>
       <footer className="wrap meta mono">
-        © 2026 Manikanta Kesireddy
+        © {new Date().getFullYear()} Manikanta Kesireddy
         <a href="#top">
           Back to top <Arrow angle={-90} />
         </a>

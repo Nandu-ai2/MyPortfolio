@@ -1504,3 +1504,195 @@ p {
     width: 100%;
   }
 }
+
+/* Experience and personal identity — consistent with the current editorial system. */
+.experience-section {
+  border-bottom: 1px solid var(--line);
+}
+.experience-heading {
+  padding-bottom: 18px;
+}
+.experience-heading > .mono {
+  color: var(--accent);
+}
+.experience-intro {
+  max-width: 620px;
+  margin: 0 0 clamp(30px, 4vw, 58px);
+  color: var(--dim);
+  line-height: 1.65;
+}
+.experience-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(24px, 4vw, 58px);
+}
+.internship-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border-top: 1px solid var(--line);
+  padding-top: 24px;
+}
+.internship-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--accent);
+  flex-wrap: wrap;
+}
+.internship-content {
+  padding: 24px 0 30px;
+  flex: 1;
+}
+.internship-content h3 {
+  font-size: clamp(30px, 3.3vw, 51px);
+  letter-spacing: -.05em;
+  line-height: 1.1;
+  margin: 0 0 8px;
+}
+.internship-role {
+  font-size: clamp(18px, 1.5vw, 22px);
+  color: var(--text);
+  font-weight: 650;
+  margin: 0 0 10px;
+}
+.internship-content .internship-date {
+  display: inline-block;
+  color: var(--dim);
+}
+.internship-content > p:not(.internship-role) {
+  color: var(--dim);
+  line-height: 1.65;
+  margin: 17px 0;
+}
+.internship-content .internship-project {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: baseline;
+  font-size: 15px;
+}
+.internship-project span {
+  color: var(--text);
+  font-weight: 650;
+}
+.internship-skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.internship-skills span {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+  padding: 7px 10px;
+  border: 1px solid #88dbbc3d;
+  border-radius: 4px;
+}
+.certificate-frame {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #172020;
+}
+.certificate-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #f4f3ed;
+}
+.certificate-caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 14px 16px;
+  font-size: 13px;
+  color: var(--accent);
+}
+.certificate-caption .mono {
+  color: var(--dim);
+}
+.certificate-frame:is(:hover, :focus-visible) {
+  border-color: var(--accent);
+}
+.about-with-portrait {
+  align-items: center;
+  column-gap: clamp(0px, 1vw, 16px);
+}
+.about-profile h2 {
+  margin: 0 0 30px;
+}
+.profile-portrait {
+  max-width: 355px;
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #172020;
+}
+.profile-portrait a {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+}
+.profile-portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform .5s var(--ease);
+}
+.profile-portrait a:hover img {
+  transform: scale(1.035);
+}
+.profile-portrait figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 14px;
+  color: var(--dim);
+}
+.profile-portrait figcaption span:first-child { color: var(--accent); }
+.about-copy > h3 {
+  font-size: clamp(26px, 3vw, 43px);
+  line-height: 1.18;
+  letter-spacing: -.04em;
+}
+@media (min-width: 901px) and (max-width: 1150px) {
+  nav { gap: 19px; }
+  .brand { font-size: 16px; gap: 8px; }
+  .brand img { width: 36px; }
+}
+@media (max-width: 740px) {
+  .experience-grid { grid-template-columns: 1fr; gap: 40px; }
+  .experience-intro { font-size: 16px; }
+  .internship-content { padding: 20px 0 24px; }
+  .internship-content > p { font-size: 16px; }
+  .certificate-caption { padding: 12px; font-size: 12px; }
+  .profile-portrait { max-width: min(100%, 340px); }
+  .about-with-portrait .about-profile { margin-bottom: 28px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .profile-portrait img { transition: none; transform: none !important; }
+}
+.profile-portrait a:focus-visible { outline-offset: -5px; }
+.certificate-frame {transition: border-color .2s, transform .35s var(--ease)}
+@media(hover:hover) and (prefers-reduced-motion:no-preference) {
+ .certificate-frame:hover{transform:translateY(-4px)}
+}
+@media(max-width:900px){nav.open{max-height:calc(100svh - 70px);overflow-y:auto}}
+@media (max-width: 900px) {
+  :root { scroll-padding-top: 70px; }
+}
+@media (min-width: 741px) and (max-width: 1020px) {
+  .about-with-portrait {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    column-gap: 32px;
+  }
+  .about-with-portrait > .about-profile { grid-column: 1; }
+  .about-with-portrait > .about-copy { grid-column: 2; }
+}
